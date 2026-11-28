@@ -66,9 +66,6 @@
   });
   document.querySelectorAll("[data-wa-display]").forEach((el) => { el.textContent = WA_DISPLAY; });
   // GOAT numbers that change during the season (all in config.js)
-  const left = (goal, have) => Math.max(0, goal - have).toLocaleString("en");
-  if (CFG.messiGoals) document.querySelectorAll("[data-messi-to-1000]").forEach((el) => { el.textContent = left(1000, CFG.messiGoals); });
-  if (CFG.curryThrees) document.querySelectorAll("[data-curry-to-4300]").forEach((el) => { el.textContent = left(4300, CFG.curryThrees); });
   [["messiGoals", "messi-goals"], ["messiAssists", "messi-assists"], ["curryThrees", "curry-threes"], ["curryPoints", "curry-points"]].forEach(([key, attr]) => {
     if (CFG[key]) document.querySelectorAll(`[data-${attr}]`).forEach((el) => {
       el.dataset.count = CFG[key];

@@ -67,7 +67,7 @@ Every page has preview tags, so sharing a link on WhatsApp, X or Instagram shows
 
 ## Christmas theme
 
-Santa hats on the logo, falling snow, string lights, a Christmas countdown, candy canes, a snowman in the footer and the GOATs' Christmas stockings.
+Santa hats on the logo, falling snow, string lights, a Christmas countdown, candy canes and a snowman in the footer.
 It lives in `assets/js/christmas.js` and `assets/css/christmas.css` and is controlled from `assets/js/config.js`:
 
 - `christmas.on`: set to `false` to switch the whole theme off.

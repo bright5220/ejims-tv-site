@@ -50,7 +50,7 @@
   </svg>`;
 
   // ---------- Santa hat on every logo ----------
-  document.querySelectorAll(".brand, .logo-stage, .about-grid .photo, .portrait").forEach((el) => {
+  document.querySelectorAll(".brand, .logo-stage, .about-grid .photo").forEach((el) => {
     if (el.querySelector(".santa-hat")) return;
     el.classList.add("has-hat");
     el.insertAdjacentHTML("beforeend", HAT);
@@ -91,8 +91,6 @@
     footer.classList.add("snowy");
     footer.insertAdjacentHTML("afterbegin", `<div class="snow-drift" aria-hidden="true"></div><div class="snowman-spot">${SNOWMAN}</div>`);
   }
-  // GOATs page: show the Christmas section
-  document.querySelectorAll("[data-xmas]").forEach((el) => { el.hidden = false; });
 
   // ---------- Snowfall ----------
   let canvas, ctx, flakes = [], w = 0, h = 0, dpr = 1, running = false, raf = 0;
