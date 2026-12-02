@@ -5,6 +5,16 @@
 //  by itself in about a minute.
 // ============================================================
 window.EJIMS = {
+  // ---------- Christmas theme ----------
+  // Santa hat on the logo, snowfall, snowmen, candy canes and the
+  // Christmas countdown. It switches itself off after the "until" date.
+  // To switch it off early, change true to false.
+  christmas: {
+    on: true,
+    until: "2027-01-07",   // last day it shows (YEAR-MONTH-DAY)
+    snow: true,            // falling snow (visitors can also turn it off)
+  },
+
   // ---------- WhatsApp TV number ----------
   // If the number ever changes, edit these two lines. Every WhatsApp
   // button, link and number on the website updates automatically.
@@ -67,9 +77,13 @@ window.EJIMS = {
     { title: "Your lovely marriage keh 😂", likes: "16K", url: "https://www.instagram.com/p/DBV4IFOoKMq/" },
   ],
 
-  // ---------- Dr. Messi's career goals ----------
-  // Shown on the GOATs page (937 as of 13 Nov 2026)
-  messiGoals: 937,
+  // ---------- GOAT numbers (GOATs page) ----------
+  // Update these as they score. Plain numbers, no commas.
+  // Checked 28 Nov 2026 (ESPN, MLS, StatMuse).
+  messiGoals: 937,      // Dr. Messi's career goals, club + country
+  messiAssists: 428,    // Dr. Messi's career assists
+  curryThrees: 4291,    // Steph Curry's career 3-pointers (regular season)
+  curryPoints: 26806,   // Steph Curry's career points (regular season)
 
   // ---------- Visitor stats ----------
   // PostHog (free): counts visits and taps on the WhatsApp and brand buttons.

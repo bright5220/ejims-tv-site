@@ -65,9 +65,12 @@
     a.href = `https://wa.me/${WA_NUMBER}` + (text ? `?text=${encodeURIComponent(text)}` : "");
   });
   document.querySelectorAll("[data-wa-display]").forEach((el) => { el.textContent = WA_DISPLAY; });
-  if (CFG.messiGoals) document.querySelectorAll("[data-messi-goals]").forEach((el) => {
-    el.dataset.count = CFG.messiGoals;
-    el.textContent = Number(CFG.messiGoals).toLocaleString();
+  // GOAT numbers that change during the season (all in config.js)
+  [["messiGoals", "messi-goals"], ["messiAssists", "messi-assists"], ["curryThrees", "curry-threes"], ["curryPoints", "curry-points"]].forEach(([key, attr]) => {
+    if (CFG[key]) document.querySelectorAll(`[data-${attr}]`).forEach((el) => {
+      el.dataset.count = CFG[key];
+      el.textContent = Number(CFG[key]).toLocaleString("en");
+    });
   });
 
   // ---------- Audience numbers come from config.js ----------
@@ -412,7 +415,8 @@
 
   // ---------- Ambient particles (few, slow, dim) ----------
   const canvas = document.getElementById("particles");
-  if (canvas && !reduced) {
+  // During Christmas the snowfall (christmas.js) takes over from these particles
+  if (canvas && !reduced && !document.documentElement.classList.contains("xmas")) {
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(devicePixelRatio || 1, 2);
     let w, h, dots = [];
