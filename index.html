@@ -75,7 +75,7 @@
   </div>
 </section>
 
-<section class="official-wrap">
+<section class="official-wrap" id="official">
   <div class="wrap">
     <div class="official reveal">
       <div class="official-text">
@@ -88,6 +88,68 @@
         <button class="btn ghost big save-contact" type="button">Save contact</button>
         <button class="btn ghost big copy-num" type="button">Copy number</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="xmas-hub" id="christmas" data-xmas hidden>
+  <div class="wrap">
+    <div class="xmas-head reveal">
+      <h2>Christmas at <span class="accent">Ejims TV</span></h2>
+      <p class="lead">A door to open every day until Christmas, Santa's verdict on you, and a card for the people you love.</p>
+    </div>
+
+    <div class="advent reveal" id="advent">
+      <div class="advent-top">
+        <h3>The Ejims Advent Calendar</h3>
+        <p class="advent-sub" data-advent-sub>One door opens every day from 1 to 24 December.</p>
+      </div>
+      <div class="advent-grid" data-advent-grid role="list" aria-label="Advent calendar doors"></div>
+      <div class="advent-reveal" data-advent-reveal aria-live="polite" hidden></div>
+    </div>
+
+    <div class="xmas-pair">
+      <form class="nice card reveal" id="naughty-or-nice" data-nice novalidate>
+        <h3>Naughty or Nice?</h3>
+        <p>Santa shared his list with Ejims TV. Type your name and see where you stand.</p>
+        <label class="field"><span>Your name</span>
+          <input type="text" name="name" maxlength="30" autocomplete="given-name" placeholder="e.g. Chidinma" required>
+        </label>
+        <p class="field-error" data-nice-error hidden>Type your name first, Santa needs to know who to check.</p>
+        <button class="btn big" type="submit">Check the list</button>
+        <div class="nice-result" data-nice-result aria-live="polite" hidden>
+          <div class="nice-meter" aria-hidden="true"><i data-nice-bar></i></div>
+          <p class="nice-score"><b data-nice-pct>0%</b> <span data-nice-word>nice</span></p>
+          <p class="nice-line" data-nice-line></p>
+          <div class="btn-row">
+            <a class="btn wa" data-nice-share href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+            <button class="btn ghost" type="button" data-nice-again>Check another name</button>
+          </div>
+        </div>
+      </form>
+
+      <form class="xcard card reveal" id="xmas-card" data-xcard novalidate>
+        <h3>Send a Christmas card</h3>
+        <p>Make a card and send it on WhatsApp in two taps.</p>
+        <div class="field-row">
+          <label class="field"><span>To</span><input type="text" name="to" maxlength="24" placeholder="Their name" required></label>
+          <label class="field"><span>From</span><input type="text" name="from" maxlength="24" placeholder="Your name" required></label>
+        </div>
+        <fieldset class="styles">
+          <legend>Pick a vibe</legend>
+          <label><input type="radio" name="vibe" value="sweet" checked><span>Sweet</span></label>
+          <label><input type="radio" name="vibe" value="funny"><span>Funny</span></label>
+          <label><input type="radio" name="vibe" value="detty"><span>Detty December</span></label>
+        </fieldset>
+        <div class="card-preview" data-card-preview data-vibe="sweet" aria-live="polite">
+          <img src="assets/img/logo-96.webp" width="44" height="44" alt="">
+          <p class="cp-title" data-cp-title>Merry Christmas!</p>
+          <p class="cp-msg" data-cp-msg></p>
+          <p class="cp-from" data-cp-from></p>
+        </div>
+        <p class="field-error" data-card-error hidden>Add both names so the card knows who it's for and who sent it.</p>
+        <button class="btn wa big" type="submit">Send on WhatsApp</button>
+      </form>
     </div>
   </div>
 </section>

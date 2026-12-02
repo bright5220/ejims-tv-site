@@ -74,4 +74,6 @@ It lives in `assets/js/christmas.js` and `assets/css/christmas.css` and is contr
 - `christmas.until`: the theme switches itself off after this date (default 7 January 2027).
 - `christmas.snow`: set to `false` to keep the decorations but stop the snow.
 
+The homepage also has a Christmas section: the Ejims Advent Calendar (one door a day, 1 to 24 December, the door texts are the `DOORS` list near the top of the Christmas section in `christmas.js`), a Naughty or Nice checker and a Christmas card maker. Both share to WhatsApp.
+
 Visitors can also turn the snow off with the ❄ button under the menu, and the snow never runs for people who have "reduce motion" turned on.
