@@ -1,0 +1,44 @@
+# Updates Dr. Messi's and Steph Curry's numbers on the GOATs page by itself.
+# Runs every 3 hours (and from the Actions tab: "Run workflow").
+# If nothing changed, it does nothing. If they scored, it commits the new
+# numbers to config.js and GitHub Pages republishes the site in about a minute.
+name: Update GOAT stats
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: goat-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch the latest numbers from ESPN
+        run: node scripts/update-goat-stats.mjs
+      - name: Save them if anything changed
+        run: |
+          if git diff --quiet -- assets/js/config.js goats.html assets/data/goat-tracker.json; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/config.js goats.html assets/data/goat-tracker.json
+          if git diff --cached --quiet -- assets/js/config.js goats.html; then
+            git commit -q -m "GOAT stats: refresh ESPN tracker [skip ci]"
+          else
+            git commit -q -m "GOAT stats: new goals or points from ESPN [skip ci]"
+          fi
+          git push

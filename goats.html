@@ -28,10 +28,10 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Lilita+One&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/christmas.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion-ok")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,9 +53,9 @@
 
 <main id="main">
 
-<section class="page-head">
+<section class="page-head" data-ch="05">
   <div class="wrap">
-    <span class="eyebrow">Sports</span>
+    <span class="eyebrow"><i class="ch">CH 05</i> Sports</span>
     <h1 class="neon reveal">The GOATs</h1>
     <p class="lead reveal">Ejims TV's hall of fame for the greatest of all time. Dr. Messi leads the way, with Steph Curry right behind him.</p>
     <div class="goat-switch reveal">
@@ -199,7 +199,7 @@
         </article>
         <article class="ach honour reveal" data-tag="club awards">
           <span class="h-badge" aria-hidden="true">💗</span>
-          <div><span class="h-year">2024 & 2025</span><h3>2× MLS MVP & Supporters' Shield</h3><p>Won the 2024 Supporters' Shield and became the first player to win MLS MVP in back-to-back seasons. In 2026 he was a finalist again, chasing a record third.</p></div>
+          <div><span class="h-year">2024, 2025 & 2026</span><h3>3× MLS MVP & Supporters' Shield</h3><p>Won the 2024 Supporters' Shield, became the first player to win MLS MVP in back-to-back seasons, then made it a record third in 2026.</p></div>
         </article>
         <article class="ach honour reveal" data-tag="club">
           <span class="h-badge" aria-hidden="true">🏆</span>
@@ -316,8 +316,8 @@
       <div class="stat reveal"><b data-count="2">2</b><span>MVP awards</span></div>
       <div class="stat reveal"><b data-count="1">1</b><span>Finals MVP</span></div>
       <div class="stat reveal"><b data-count="12">12</b><span>All-Star selections</span></div>
-      <div class="stat reveal"><b data-count="4291" data-curry-threes>4,291</b><span>Career threes,<br>the all-time record</span></div>
-      <div class="stat reveal"><b data-count="26806" data-curry-points>26,806</b><span>Career points</span></div>
+      <div class="stat reveal"><b data-count="4317" data-curry-threes>4,317</b><span>Career threes,<br>the all-time record</span></div>
+      <div class="stat reveal"><b data-count="26940" data-curry-points>26,940</b><span>Career points</span></div>
     </div>
 
     <div class="center reveal"><h2>Steph Curry's achievements</h2></div>
@@ -430,6 +430,7 @@
 
 <footer>
   <div class="wrap">
+    <span class="foot-mark" aria-hidden="true">EJIMS TV</span>
     <div class="row">
       <a class="brand" href="index.html"><img src="assets/img/logo-96.webp" width="42" height="42" alt=""><span>EJIMS TV</span></a>
       <div class="icons">
@@ -449,5 +450,9 @@
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/christmas.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/lenis.min.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
 </body>
 </html>
