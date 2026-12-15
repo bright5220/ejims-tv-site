@@ -78,12 +78,14 @@ window.EJIMS = {
   ],
 
   // ---------- GOAT numbers (GOATs page) ----------
-  // Update these as they score. Plain numbers, no commas.
-  // Checked 28 Nov 2026 (ESPN, MLS, StatMuse).
+  // These update BY THEMSELVES every few hours when they score (a GitHub
+  // robot reads ESPN: see .github/workflows/goat-stats.yml). You can still
+  // correct a number by hand; the robot adds new goals on top of yours.
+  // Checked 15 Dec 2026 (ESPN, MLS).
   messiGoals: 937,      // Dr. Messi's career goals, club + country
   messiAssists: 428,    // Dr. Messi's career assists
-  curryThrees: 4291,    // Steph Curry's career 3-pointers (regular season)
-  curryPoints: 26806,   // Steph Curry's career points (regular season)
+  curryThrees: 4317,    // Steph Curry's career 3-pointers (regular season)
+  curryPoints: 26940,   // Steph Curry's career points (regular season)
 
   // ---------- Visitor stats ----------
   // PostHog (free): counts visits and taps on the WhatsApp and brand buttons.
