@@ -96,7 +96,6 @@ try {
   state.messi = now;
 } catch (e) { failures++; console.warn("Messi:", e.message); }
 
-state.checked = new Date().toISOString();
 await mkdir("assets/data", { recursive: true });
 await writeFile(STATE, JSON.stringify(state, null, 2) + "\n");
 if (changes.length) {

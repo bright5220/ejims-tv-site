@@ -29,7 +29,7 @@ jobs:
         run: node scripts/update-goat-stats.mjs
       - name: Save them if anything changed
         run: |
-          if git diff --quiet -- assets/js/config.js goats.html assets/data/goat-tracker.json; then
+          if [ -z "$(git status --porcelain -- assets/js/config.js goats.html assets/data/goat-tracker.json)" ]; then
             echo "Nothing new."
             exit 0
           fi
