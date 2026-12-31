@@ -97,7 +97,7 @@
     return el.querySelectorAll(".w > span");
   };
   document.querySelectorAll("main h2, .page-head h1").forEach((h) => {
-    if (h.closest("[hidden]") || h.querySelector("a, button") || h.closest(".streak, .quiz, .xmas-hub, .nice, .xcard")) return;
+    if (h.closest("[hidden]") || h.querySelector("a, button") || h.closest(".streak, .quiz, .ny-hub, .ny-predict, .ny-card")) return;
     const words = split(h);
     if (!words.length) return;
     const head = h.closest(".page-head");

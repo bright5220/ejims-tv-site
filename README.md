@@ -65,15 +65,20 @@ Upload changed files through GitHub: **Add file**, then **Upload files**, drag t
 ## Link previews
 Every page has preview tags, so sharing a link on WhatsApp, X or Instagram shows a picture with the title. WhatsApp caches previews, so an old preview can linger for a while.
 
-## Christmas theme
+## Loading screen
 
-Santa hats on the logo, falling snow, string lights, a Christmas countdown, candy canes and a snowman in the footer.
-It lives in `assets/js/christmas.js` and `assets/css/christmas.css` and is controlled from `assets/js/config.js`:
+Every page opens with a small loading screen drawn from code at the very top of the page, so it shows straight away instead of a blank screen while the fonts and stylesheets download. It leaves as soon as the page is styled (on the first page of a visit it stays at least 1.3 seconds so the "2026 → 2027" flip can play; on later pages it only appears if the page is slow). It never stays longer than 8 seconds.
+Until 15 January 2027 it says "Happy New Year 2027"; after that it shows just the Ejims TV name. The date is `NY_UNTIL` in the `<script>` near the top of each page.
 
-- `christmas.on`: set to `false` to switch the whole theme off.
-- `christmas.until`: the theme switches itself off after this date (default 7 January 2027).
-- `christmas.snow`: set to `false` to keep the decorations but stop the snow.
+## New Year theme
 
-The homepage also has a Christmas section: the Ejims Advent Calendar (one door a day, 1 to 24 December, the door texts are the `DOORS` list near the top of the Christmas section in `christmas.js`), a Naughty or Nice checker and a Christmas card maker. Both share to WhatsApp.
+Countdown to midnight (Lagos time) under the menu, then "Happy New Year", fireworks, a gold 2027 badge on the logo and a footer note.
+It lives in `assets/js/newyear.js` and `assets/css/newyear.css` and is controlled from `assets/js/config.js`:
 
-Visitors can also turn the snow off with the ❄ button under the menu, and the snow never runs for people who have "reduce motion" turned on.
+- `newYear.on`: set to `false` to switch the whole theme off.
+- `newYear.until`: the theme switches itself off after this date (default 15 January 2027).
+- `newYear.fireworks`: set to `false` to keep the decorations but stop the fireworks.
+
+The homepage also has a New Year section: "What does 2027 hold for you?" (type a name, get a prediction, share it on WhatsApp; the lines are the `LINES` list in `newyear.js`) and a New Year card maker that sends on WhatsApp.
+
+Visitors can turn the fireworks off with the ✨ button under the menu, and they never run for people who have "reduce motion" turned on.

@@ -1,0 +1,127 @@
+/* Ejims TV — New Year theme. Only applies while newyear.js adds the "ny" class (see config.js). */
+:root { --gold: #ffd36e; --gold-hi: #fff3c4; --ease-out-strong: cubic-bezier(.23, 1, .32, 1); }
+
+/* ---------- Fireworks ---------- */
+#fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
+.ny #particles { display: none; }
+
+/* ---------- Gold year badge on the big logos ---------- */
+.has-badge { position: relative; }
+.ny-badge {
+  position: absolute; z-index: 3; right: 2%; top: 4%; pointer-events: none;
+  padding: .28em .62em .3em; border-radius: 999px; transform: rotate(12deg);
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.5rem); letter-spacing: -.01em; line-height: 1;
+  color: #2a1340; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, #f0a73c);
+  box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 22px rgba(255,211,110,.45), inset 0 -2px 0 rgba(0,0,0,.15);
+}
+.about-grid .photo { width: min(360px, 100%); margin-inline: auto; }
+.about-grid .photo .ny-badge { right: -2%; top: -4%; }
+@media (prefers-reduced-motion: no-preference) {
+  .logo-stage .ny-badge { animation: badge-bob 6s ease-in-out infinite; }
+}
+@keyframes badge-bob { 50% { transform: rotate(7deg) translateY(-5px); } }
+
+/* ---------- Ribbon under the menu ---------- */
+.ny-ribbon { position: relative; z-index: 49; background: linear-gradient(90deg, rgba(106,31,176,.38), rgba(255,211,110,.14), rgba(217,79,196,.26), rgba(106,31,176,.38)); border-bottom: 1px solid var(--line); overflow: hidden; }
+.ny-ribbon-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 8px 16px 9px; text-align: center; }
+.ny-ribbon p { margin: 0; font-weight: 600; font-size: .93rem; color: var(--text); }
+.ny-ribbon b { color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.fw-toggle { font: inherit; font-size: .82rem; font-weight: 700; color: var(--text); cursor: pointer; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--line-strong); transition: background .2s; white-space: nowrap; }
+.fw-toggle:hover { background: rgba(255,255,255,.16); }
+.fw-toggle:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+@media (max-width: 600px) { .ny-ribbon .long { display: none; } .ny-ribbon-row { flex-wrap: nowrap; gap: 10px; } .ny-ribbon p { font-size: .88rem; } }
+
+/* falling confetti strip along the top of the ribbon */
+.ny-confetti { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: space-around; }
+.ny-confetti i { width: 5px; height: 8px; margin-top: -10px; border-radius: 1px; background: var(--c, var(--gold)); opacity: .8; }
+.ny-confetti i:nth-child(4n+1) { --c: #ffd36e; }
+.ny-confetti i:nth-child(4n+2) { --c: #ff5fd2; }
+.ny-confetti i:nth-child(4n+3) { --c: #eaa6fb; }
+.ny-confetti i:nth-child(4n)   { --c: #7ef0c0; }
+@media (max-width: 600px) { .ny-confetti i:nth-child(n+16) { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ny-confetti i { animation: confetti 5.5s linear infinite; animation-delay: calc(var(--d, 0) * -1s); }
+  .ny-confetti i:nth-child(2n) { --d: 2.1; animation-duration: 6.4s; }
+  .ny-confetti i:nth-child(3n) { --d: 3.7; animation-duration: 4.8s; }
+  .ny-confetti i:nth-child(5n) { --d: 1.2; }
+}
+@keyframes confetti { 0% { transform: translateY(0) rotate(0); } 100% { transform: translateY(60px) rotate(540deg); } }
+
+/* ---------- Gold edge on the stat tiles and the number card ---------- */
+.ny .stat, .ny .official { position: relative; }
+.ny .stat::before, .ny .official::before {
+  content: ""; position: absolute; left: 18%; right: 18%; top: -1px; height: 2px; pointer-events: none; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), #ff5fd2, transparent);
+  box-shadow: 0 0 12px rgba(255,211,110,.5);
+}
+
+/* ---------- Footer note ---------- */
+.ny-foot-note { position: relative; z-index: 1; margin: 0; padding: 16px 16px 0; text-align: center; font-weight: 700; color: var(--gold); letter-spacing: .01em; }
+
+/* ---------- New Year section (homepage) ---------- */
+.ny-hub { padding: clamp(36px, 6vw, 72px) 0; }
+.ny-head { text-align: center; margin-bottom: clamp(24px, 4vw, 40px); }
+.ny-head .lead { margin-inline: auto; text-wrap: pretty; }
+.ny-head h2 .gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 50%, #ff5fd2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.nyp-luck { margin: 0 0 6px; font-weight: 700; color: var(--muted); }
+.nyp-luck b { font-family: var(--font-display); font-size: 2.3rem; color: var(--gold); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.nyp-line { margin-bottom: 14px; font-size: 1.08rem; text-wrap: pretty; }
+.nyp-orb { font-size: 2.2rem; line-height: 1; margin-bottom: 8px; }
+
+/* Prediction + card */
+.ny-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 24px); margin-top: clamp(16px, 2.5vw, 24px); align-items: start; }
+@media (max-width: 860px) { .ny-pair { grid-template-columns: 1fr; } }
+.ny-pair .card { padding: clamp(20px, 3.5vw, 30px); }
+.ny-pair h3 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); margin-bottom: .25em; }
+.ny-pair .card > p { color: var(--muted); margin-bottom: 16px; }
+.field { display: grid; gap: 6px; margin-bottom: 12px; }
+.field span, .styles legend { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.field input {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--text); padding: 12px 14px; border-radius: 12px;
+  background: rgba(7,3,11,.7); border: 1px solid var(--line-strong); caret-color: var(--pink);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input::placeholder { color: rgba(187,166,207,.7); }
+.field input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(234,166,251,.18); }
+.field input[aria-invalid="true"] { border-color: #ff7a8a; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 400px) { .field-row { grid-template-columns: 1fr; } }
+.field-error { margin: -4px 0 12px; color: #ff9aa6; font-size: .9rem; font-weight: 600; }
+.ny-pair .btn:active { transform: scale(.97); }
+
+.nyp-result { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.nyp-result.show { animation: rise 320ms var(--ease-out-strong); }
+
+.styles { border: 0; padding: 0; margin: 2px 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.styles legend { margin-bottom: 8px; padding: 0; }
+.styles label { cursor: pointer; }
+.styles input { position: absolute; opacity: 0; pointer-events: none; }
+.styles span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 600; font-size: .92rem; transition: background .2s, border-color .2s, color .2s; }
+.styles input:checked + span { background: var(--pink); border-color: var(--pink); color: #1a0b28; }
+.styles input:focus-visible + span { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+.card-preview {
+  position: relative; overflow: hidden; text-align: center; padding: 26px 20px 22px; border-radius: 18px; margin-bottom: 14px;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(155,63,214,.45), transparent 70%), #12081c;
+  border: 1px solid var(--line-strong); transition: background .3s;
+}
+.card-preview::before { /* confetti on the card */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(#ffd36e 1.2px, transparent 1.7px), radial-gradient(#ff5fd2 1.2px, transparent 1.7px);
+  background-size: 38px 38px, 23px 23px; background-position: 0 0, 11px 17px;
+}
+.card-preview[data-vibe="funny"] { background: repeating-linear-gradient(135deg, rgba(255,95,210,.14) 0 14px, rgba(255,255,255,.03) 14px 28px), #1a0b1e; }
+.card-preview[data-vibe="blessed"] { background: radial-gradient(70% 60% at 20% 10%, rgba(255,211,110,.3), transparent 70%), radial-gradient(70% 60% at 85% 90%, rgba(217,79,196,.4), transparent 70%), #12081c; }
+.card-preview img { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 10px; position: relative; }
+.card-preview p { position: relative; margin: 0; }
+.cp-title { font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.15; color: #fff; text-wrap: balance; overflow-wrap: anywhere; }
+.cp-msg { margin: 8px auto 10px !important; max-width: 34ch; color: var(--text); text-wrap: pretty; }
+.cp-from { font-weight: 700; color: var(--pink); overflow-wrap: anywhere; }
+
+
+@media (prefers-reduced-motion: reduce) { .nyp-result.show { animation: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+/* Theme the small browser details for the season */
+.ny ::selection { background: rgba(255,211,110,.9); color: #1a0b28; }

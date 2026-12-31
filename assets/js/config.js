@@ -5,14 +5,15 @@
 //  by itself in about a minute.
 // ============================================================
 window.EJIMS = {
-  // ---------- Christmas theme ----------
-  // Santa hat on the logo, snowfall, snowmen, candy canes and the
-  // Christmas countdown. It switches itself off after the "until" date.
+  // ---------- New Year theme ----------
+  // Countdown to midnight, then "Happy New Year", fireworks, a gold 2027
+  // badge on the logo, and the New Year section on the homepage.
+  // It switches itself off after the "until" date.
   // To switch it off early, change true to false.
-  christmas: {
+  newYear: {
     on: true,
-    until: "2027-01-07",   // last day it shows (YEAR-MONTH-DAY)
-    snow: true,            // falling snow (visitors can also turn it off)
+    until: "2027-01-15",   // last day it shows (YEAR-MONTH-DAY)
+    fireworks: true,       // fireworks in the background (visitors can also turn them off)
   },
 
   // ---------- WhatsApp TV number ----------
