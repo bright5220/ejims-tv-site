@@ -415,8 +415,8 @@
 
   // ---------- Ambient particles (few, slow, dim) ----------
   const canvas = document.getElementById("particles");
-  // During Christmas the snowfall (christmas.js) takes over from these particles
-  if (canvas && !reduced && !document.documentElement.classList.contains("xmas")) {
+  // During the New Year theme the fireworks (newyear.js) take over from these particles
+  if (canvas && !reduced && !document.documentElement.classList.contains("ny")) {
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(devicePixelRatio || 1, 2);
     let w, h, dots = [];
